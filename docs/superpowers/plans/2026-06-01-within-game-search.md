@@ -308,7 +308,7 @@ Expected: PASS — all 9 tests pass
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add biobrain/salience/roles.py tests/test_roles.py
 git commit -m "biobrain.salience.roles: 10-role Spelke-grounded catalogue + likelihood"
 ```
@@ -555,7 +555,7 @@ Expected: PASS — all 6 tests pass
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add biobrain/salience/fingerprint.py tests/test_fingerprint.py
 git commit -m "biobrain.salience.fingerprint: 3-granularity fingerprint + index"
 ```
@@ -791,7 +791,7 @@ Expected: PASS — all 7 tests pass
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add biobrain/salience/subgoals.py tests/test_subgoals.py
 git commit -m "biobrain.salience.subgoals: fingerprint-delta detection + accumulator"
 ```
@@ -1152,7 +1152,7 @@ Expected: PASS — all 12 tests pass
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add biobrain/planner/search_graph.py tests/test_search_graph.py
 git commit -m "biobrain.planner.search_graph: within-game reachable-state graph"
 ```
@@ -1368,7 +1368,7 @@ Expected: PASS — all existing tests still pass; no new regressions
 - [ ] **Step 6: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add biobrain/salience/central.py biobrain/salience/__init__.py
 git commit -m "biobrain.salience.central: wire roles, fingerprints, subgoals into CentralSalience"
 ```
@@ -1442,7 +1442,7 @@ Expected: PASS — `test_commit_monitor_violation_trigger` and the others still 
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add biobrain/planner/commit_monitor.py
 git commit -m "biobrain.planner.commit_monitor: add SearchGraph submodule + edge recording"
 ```
@@ -1610,7 +1610,7 @@ Expected: PASS — existing 51 tests still pass
 - [ ] **Step 6: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add biobrain/planner/commit_monitor.py
 git commit -m "biobrain.planner.commit_monitor: cold-path EV (epistemic + pragmatic + empowerment)"
 ```
@@ -1764,7 +1764,7 @@ Expected: PASS — 51+ tests pass
 - [ ] **Step 7: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add biobrain/brain_v2.py
 git commit -m "biobrain.brain_v2: wire roles, fingerprints, subgoals, search graph"
 ```
@@ -1930,7 +1930,7 @@ Expected: PASS — all tests pass
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add tests/test_within_game_search_e2e.py
 git commit -m "tests: end-to-end smoke test for within-game search composition"
 ```
@@ -2061,14 +2061,14 @@ if __name__ == "__main__":
 
 - [ ] **Step 2: Run the probe to verify it executes without error**
 
-Run: `BIOBRAIN_ENV_DIR=/Users/dramdass/work/arc-agi/arc-agi-3/spelke/environment_files PYTHONPATH=/Users/dramdass/work/biobrain /Users/dramdass/work/arc-agi/arc-agi-3/spelke/.venv/bin/python /Users/dramdass/work/biobrain/bench/probe_roles_cd82.py`
+Run: `BIOBRAIN_ENV_DIR=$SPELKE_ROOT/environment_files PYTHONPATH=. $SPELKE_ROOT/.venv/bin/python bench/probe_roles_cd82.py`
 
 Expected: Probe completes; prints entity role assignments. SearchGraph has nonzero nodes; some entities have non-UNKNOWN roles.
 
 - [ ] **Step 3: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add bench/probe_roles_cd82.py
 git commit -m "bench: probe cd82 role assignment (per-component diagnostic)"
 ```
@@ -2193,14 +2193,14 @@ if __name__ == "__main__":
 
 - [ ] **Step 2: Run the probe**
 
-Run: `BIOBRAIN_ENV_DIR=/Users/dramdass/work/arc-agi/arc-agi-3/spelke/environment_files PYTHONPATH=/Users/dramdass/work/biobrain /Users/dramdass/work/arc-agi/arc-agi-3/spelke/.venv/bin/python /Users/dramdass/work/biobrain/bench/probe_within_game_search_e2e.py vc33 20 300`
+Run: `BIOBRAIN_ENV_DIR=$SPELKE_ROOT/environment_files PYTHONPATH=. $SPELKE_ROOT/.venv/bin/python bench/probe_within_game_search_e2e.py vc33 20 300`
 
 Expected: Probe completes; brain accumulates a search graph, fingerprint index entries, role assignments across attempts; scoring rate measurable.
 
 - [ ] **Step 3: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add bench/probe_within_game_search_e2e.py
 git commit -m "bench: end-to-end within-game search measurement probe"
 ```
@@ -2294,7 +2294,7 @@ Expected: all expected files exist.
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git add docs/DESIGN.md docs/COMPONENTS.md docs/ROADMAP.md
 git commit -m "docs: reflect within-game search v0.3 additions"
 ```
@@ -2302,7 +2302,7 @@ git commit -m "docs: reflect within-game search v0.3 additions"
 - [ ] **Step 6: Push everything to remote**
 
 ```bash
-cd /Users/dramdass/work/biobrain
+cd <repo-root>
 git push origin main
 ```
 
