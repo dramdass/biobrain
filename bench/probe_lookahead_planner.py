@@ -30,12 +30,12 @@ sys.path.insert(0, str(ROOT))
 
 logging.disable(logging.CRITICAL)
 
-from arena.env import ArenaEnv  # noqa: E402
-from arena.perceive import detect_events, perceive  # noqa: E402
-from arena.salience import Salience  # noqa: E402
-from arena.types import ComputeBudget, Transition  # noqa: E402
-from prism.planner_brain import MemoryBrainPlanner  # noqa: E402
-from prism.lookahead_planner import MemoryBrainLookahead  # noqa: E402
+from biobrain.adapters.arc import ArenaEnv  # noqa: E402
+from biobrain.perception.perceive import detect_events, perceive  # noqa: E402
+from biobrain.perception.salience import Salience  # noqa: E402
+from biobrain.types import ComputeBudget, Transition  # noqa: E402
+from biobrain.planner.planner_brain import MemoryBrainPlanner  # noqa: E402
+from biobrain.planner.lookahead import MemoryBrainLookahead  # noqa: E402
 
 
 GAMES = ("vc33", "lp85", "cd82", "g50t", "bp35")

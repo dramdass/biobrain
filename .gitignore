@@ -16,3 +16,5 @@ build/
 environment_files/
 scorecards/
 *.log
+*.pkl
+.coverage

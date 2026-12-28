@@ -19,6 +19,7 @@ later stages.
 
 from __future__ import annotations
 
+import hashlib
 from typing import Optional
 
 import numpy as np
@@ -282,7 +283,10 @@ def perceive(
         entities=frozenset(matched),
         score=int(score),
         level=int(level),
-        grid_hash=int(hash(raw_obs.tobytes())),
+        grid_hash=int.from_bytes(
+            hashlib.blake2b(raw_obs.tobytes(), digest_size=8).digest(),
+            "little",
+        ),
         raw_grid=raw_obs,
         available_actions=tuple(int(a) for a in available_actions),
     )

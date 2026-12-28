@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "biobrain"
-version = "0.1.0"
+version = "0.2.0"
 description = "Active Inference Architecture for ARC-AGI-3 — a symbolic bio-RL agent that wakes up in unfamiliar grid environments, learns the physics, and reasons its way to the puzzle's solution."
 authors = [{name = "Dennis Ramdass"}]
 license = {text = "MIT"}
@@ -12,7 +12,6 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "numpy>=1.26",
-    "numba>=0.60",
 ]
 
 [project.optional-dependencies]

@@ -43,13 +43,13 @@ sys.path.insert(0, str(ROOT))
 
 logging.disable(logging.CRITICAL)
 
-from arena.env import ArenaEnv  # noqa: E402
-from arena.perceive import perceive  # noqa: E402
-from arena.salience import Salience  # noqa: E402
-from arena.types import Transition  # noqa: E402
-from prism.bayes_world_model import BayesianWorldModel  # noqa: E402
-from prism.empowerment_brain import _candidate_actions  # noqa: E402
-from prism.predicate_pool import emit_atomic_facts  # noqa: E402
+from biobrain.adapters.arc import ArenaEnv  # noqa: E402
+from biobrain.perception.perceive import perceive  # noqa: E402
+from biobrain.perception.salience import Salience  # noqa: E402
+from biobrain.types import Transition  # noqa: E402
+from biobrain.curiosity.world_model import BayesianWorldModel  # noqa: E402
+from biobrain.planner.agency import _candidate_actions  # noqa: E402
+from biobrain.curiosity.predicates import emit_atomic_facts  # noqa: E402
 
 
 GAMES = ("vc33", "lp85", "r11l", "cd82", "bp35", "g50t")

@@ -179,29 +179,31 @@ class SearchGraph:
             )
 
     def _evict_lru(self) -> None:
-        """Drop the least-recently-touched node and its incident edges.
+        """Drop least-recently-touched nodes and all incident edges until within cap.
 
         No-op if the graph is already within the size cap; this lets the
         method serve both as the auto-trigger inside add_edge and as an
         explicit hook callable by tests/clients without double-evicting.
         """
-        if not self._nodes or len(self._nodes) <= self.max_nodes:
-            return
-        oldest_hash, _ = next(iter(self._nodes.items()))
-        # Remove edges where oldest is parent
-        to_remove = [k for k in self._edges if k[0] == oldest_hash]
-        for k in to_remove:
-            child = self._edges.pop(k)
-            if child in self._parents:
-                self._parents[child].discard(k)
-        # Remove edges where oldest is child
-        for child, parents in list(self._parents.items()):
-            self._parents[child] = {
-                (p, a) for (p, a) in parents if p != oldest_hash
-            }
-        self._parents.pop(oldest_hash, None)
-        self._nodes.pop(oldest_hash, None)
-        self._scoring.discard(oldest_hash)
+        while len(self._nodes) > self.max_nodes:
+            oldest_hash, _ = next(iter(self._nodes.items()))
+            # Remove outgoing edges where oldest is parent
+            outgoing = [k for k in self._edges if k[0] == oldest_hash]
+            for k in outgoing:
+                child = self._edges.pop(k)
+                if child in self._parents:
+                    self._parents[child].discard(k)
+                    if not self._parents[child]:
+                        self._parents.pop(child, None)
+            # Remove incoming edges where oldest is child
+            incoming = [k for k, child in self._edges.items() if child == oldest_hash]
+            for k in incoming:
+                self._edges.pop(k, None)
+            self._parents.pop(oldest_hash, None)
+            self._nodes.pop(oldest_hash, None)
+            self._scoring.discard(oldest_hash)
+            if self._root == oldest_hash:
+                self._root = None
 
     def __len__(self) -> int:
         return len(self._nodes)

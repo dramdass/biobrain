@@ -29,18 +29,20 @@ sys.path.insert(0, str(ROOT))
 
 logging.disable(logging.CRITICAL)
 
-from arena.env import ArenaEnv  # noqa: E402
-from arena.perceive import perceive  # noqa: E402
-from arena.probes.fixtures import PUBLIC_GAMES  # noqa: E402
-from arena.salience import Salience  # noqa: E402
-from arena.types import Transition  # noqa: E402
-from prism.empowerment_brain import _candidate_actions  # noqa: E402
-from prism.goals import (  # noqa: E402
-    L3, TransitionHistory,
-    StaticPatternRecurrence, ChangeDynamics,
-    Compression, Noise, Symmetry,
-)
-from prism.goals.change_dynamics_facts import ChangeDynamicsFactSpace  # noqa: E402
+from biobrain.adapters.arc import ArenaEnv  # noqa: E402
+from biobrain.perception.perceive import perceive  # noqa: E402
+from biobrain._fixtures.fixtures import PUBLIC_GAMES  # noqa: E402
+from biobrain.perception.salience import Salience  # noqa: E402
+from biobrain.types import Transition  # noqa: E402
+from biobrain.planner.agency import _candidate_actions  # noqa: E402
+from biobrain.critic.base import TransitionHistory  # noqa: E402
+from biobrain.critic.change_dynamics import ChangeDynamics  # noqa: E402
+from biobrain.critic.change_dynamics_facts import ChangeDynamicsFactSpace  # noqa: E402
+from biobrain.critic.compression import Compression  # noqa: E402
+from biobrain.critic.l3 import L3  # noqa: E402
+from biobrain.critic.noise import Noise  # noqa: E402
+from biobrain.critic.pattern_recurrence import StaticPatternRecurrence  # noqa: E402
+from biobrain.critic.symmetry import Symmetry  # noqa: E402
 
 
 N_STEPS = 50

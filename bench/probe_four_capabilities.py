@@ -31,16 +31,16 @@ sys.path.insert(0, str(ROOT))
 
 logging.disable(logging.CRITICAL)
 
-from arena.env import ArenaEnv  # noqa: E402
-from arena.perceive import detect_events, perceive  # noqa: E402
-from arena.salience import Salience  # noqa: E402
-from arena.types import ComputeBudget, Transition  # noqa: E402
-from prism.residual_brain import MemoryBrainResidual  # noqa: E402
-from prism.goal_brain import MemoryBrainGoal  # noqa: E402
-from prism.dsl.goal_dream_brain import MemoryBrainGoalDream  # noqa: E402
-from prism.planner_brain import MemoryBrainPlanner  # noqa: E402
-from prism.goals import L3, TransitionHistory  # noqa: E402
-from prism.proto_goals import state_distance_to_goals  # noqa: E402
+from biobrain.adapters.arc import ArenaEnv  # noqa: E402
+from biobrain.perception.perceive import detect_events, perceive  # noqa: E402
+from biobrain.perception.salience import Salience  # noqa: E402
+from biobrain.types import ComputeBudget, Transition  # noqa: E402
+from biobrain.curiosity.residual import MemoryBrainResidual  # noqa: E402
+from biobrain.planner.goal_brain import MemoryBrainGoal  # noqa: E402
+from biobrain.motor_cortex.goal_dream_brain import MemoryBrainGoalDream  # noqa: E402
+from biobrain.planner.planner_brain import MemoryBrainPlanner  # noqa: E402
+from biobrain.critic.l3 import L3  # noqa: E402
+from biobrain.critic.base import TransitionHistory, state_distance_to_goals  # noqa: E402
 
 
 GAME = "cd82"
